@@ -38,10 +38,14 @@ const toggleRemoteSshPort = async (state: PortsState, portNumber: number): Promi
       await RendererWorker.invoke('Application.executeForView', uid, 'PortProvider.stopForwardPort', portNumber)
     } else {
       const forwardedPort = await RendererWorker.invoke('Application.executeForView', uid, 'PortProvider.forwardPort', portNumber)
-      if (!forwardedPort || typeof forwardedPort !== 'object' || !('localPort' in forwardedPort)) {
-        throw new Error('Remote SSH returned an invalid local forwarding port')
-      }
-      if (!Number.isSafeInteger(forwardedPort.localPort) || Number(forwardedPort.localPort) < 1 || Number(forwardedPort.localPort) > 65_535) {
+      if (
+        !forwardedPort ||
+        typeof forwardedPort !== 'object' ||
+        !('localPort' in forwardedPort) ||
+        !Number.isSafeInteger(forwardedPort.localPort) ||
+        Number(forwardedPort.localPort) < 1 ||
+        Number(forwardedPort.localPort) > 65_535
+      ) {
         throw new Error('Remote SSH returned an invalid local forwarding port')
       }
       forwardedAddress = `localhost:${forwardedPort.localPort}`

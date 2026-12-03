@@ -1,7 +1,14 @@
 import { EventExpression } from '@lvce-editor/constants'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 
-export const renderEventListeners = (): readonly any[] => {
+export interface RenderedEventListener {
+  readonly name: number
+  readonly params: readonly (string | number)[]
+  readonly passive?: boolean
+  readonly preventDefault?: boolean
+}
+
+export const renderEventListeners = (): readonly RenderedEventListener[] => {
   return [
     {
       name: DomEventListenerFunctions.HandleAddPortInput,

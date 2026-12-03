@@ -12,7 +12,7 @@ export const recalculateVirtualList = (state: PortsState): PortsState => {
   const visibleCount = itemHeight === 0 ? 0 : Math.ceil(listHeight / itemHeight) + 1
   const maxLineY = Math.min(ports.length, minLineY + visibleCount)
   const scrollBarHeight =
-    contentHeight <= listHeight || listHeight === 0 ? 0 : Math.max(minimumScrollBarSize, (listHeight * listHeight) / contentHeight)
+    listHeight === 0 || contentHeight <= listHeight ? 0 : Math.max(minimumScrollBarSize, (listHeight * listHeight) / contentHeight)
   const scrollBarY = finalDeltaY === 0 ? 0 : (deltaY / finalDeltaY) * (listHeight - scrollBarHeight)
   const calculated: PortsState = {
     ...state,

@@ -2,9 +2,9 @@ import type { Rpc } from '@lvce-editor/rpc'
 import { beforeEach, expect, jest, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 
-const directState: { commands: Readonly<Record<string, (...args: readonly any[]) => Promise<void>>> } = { commands: {} }
-const processInvoke = jest.fn<(...args: readonly any[]) => Promise<any>>()
-const createRpc = jest.fn(async (options: Readonly<{ commandMap: Readonly<Record<string, (...args: readonly any[]) => Promise<void>>> }>) => {
+const directState: { commands: Readonly<Record<string, (...args: readonly unknown[]) => Promise<void>>> } = { commands: {} }
+const processInvoke = jest.fn<(...args: readonly unknown[]) => Promise<unknown>>()
+const createRpc = jest.fn(async (options: Readonly<{ commandMap: Readonly<Record<string, (...args: readonly unknown[]) => Promise<void>>> }>) => {
   directState.commands = options.commandMap
   return { invoke: processInvoke }
 })
@@ -18,7 +18,7 @@ const { render2 } = await import('../src/parts/Render2/Render2.ts')
 const { diff2 } = await import('../src/parts/Diff2/Diff2.ts')
 const RendererProcess = await import('../src/parts/RendererProcess/RendererProcess.ts')
 const { ViewletCommand } = await import('@lvce-editor/constants')
-const workerInvoke = jest.fn<(...args: readonly any[]) => Promise<any>>()
+const workerInvoke = jest.fn<(...args: readonly unknown[]) => Promise<unknown>>()
 
 beforeEach(async () => {
   jest.clearAllMocks()
@@ -68,7 +68,7 @@ test('queues DOM patches and retains shortcut context in the renderer worker', a
   const commands = await render2(1, diff2(1))
   expect(processInvoke).toHaveBeenCalledWith('Viewlet.queueCommands', 1, expect.arrayContaining([['Viewlet.setUid', 1, 1]]))
   const patches = processInvoke.mock.calls[0][2] as readonly (readonly unknown[])[]
-  expect(patches.some((command: readonly any[]) => command[0] === ViewletCommand.SetFocusContext)).toBe(false)
+  expect(patches.some((command: readonly unknown[]) => command[0] === ViewletCommand.SetFocusContext)).toBe(false)
   expect(commands).toContainEqual(['Viewlet.commitPending', 1, 17])
   await directState.commands['Viewlet.executeViewletCommand'](1, 'handleFocus')
   expect(await render2(1, diff2(1))).toContainEqual(expect.arrayContaining([ViewletCommand.SetFocusContext, 1]))
@@ -123,7 +123,7 @@ test('drops queued input when the view is disposed and recreated with the same u
 })
 
 test('secondary ports preserve the renderer-process connection used for patch commits', async () => {
-  const secondaryInvoke = jest.fn<(...args: readonly any[]) => Promise<any>>().mockResolvedValue(99)
+  const secondaryInvoke = jest.fn<(...args: readonly unknown[]) => Promise<unknown>>().mockResolvedValue(99)
   createRpc.mockResolvedValueOnce({ invoke: secondaryInvoke })
   await commandMap['Ports.handleMessagePort']({} as MessagePort, false)
   await directState.commands['Viewlet.executeViewletCommand'](1, 'startAddPort')

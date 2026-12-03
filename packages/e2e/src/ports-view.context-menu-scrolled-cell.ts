@@ -16,7 +16,8 @@ export const test: Test = async ({ ClipBoard, ContextMenu, expect, KeyBoard, Loc
     })),
   )
   await Ports.setDeltaY(12_000)
-  const firstPortCell = Locator('.PortsTableBody .PortsTableRow:nth-child(1) .PortsColumn:nth-child(2)')
+  const firstPortRow = Locator('.PortsTableBody > .PortsTableRow').nth(0)
+  const firstPortCell = firstPortRow.locator('.PortsColumn').nth(1)
   await expect(firstPortCell).toHaveText('501')
   // eslint-disable-next-line e2e/no-direct-click -- Exercise coordinate-based targeting on an ordinary cell after scrolling.
   await firstPortCell.click({ button: 'right' })
