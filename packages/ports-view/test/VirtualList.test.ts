@@ -43,8 +43,7 @@ test('virtual list: calculates a middle range', () => {
 })
 
 test('virtual list: clamps overscroll', () => {
-  const state = setDeltaY(setPorts(createTestState(), manyPorts), 1_000_000)
-  const { deltaY, finalDeltaY, maxLineY } = state
+  const { deltaY, finalDeltaY, maxLineY } = setDeltaY(setPorts(createTestState(), manyPorts), 1_000_000)
   expect(deltaY).toBe(finalDeltaY)
   expect(maxLineY).toBe(1000)
 })
@@ -99,13 +98,12 @@ test('focus: scrolls focused rows into view', () => {
 })
 
 test('focus: moves backward from no selection to the last row', () => {
-  const state = focusPrevious(
+  const { focusedIndex } = focusPrevious(
     setPorts(createTestState(), [
       { active: true, forwardedAddress: 'localhost:3000', origin: 'User Forwarded', port: 3000, runningProcess: '' },
       { active: true, forwardedAddress: 'localhost:9000', origin: 'User Forwarded', port: 9000, runningProcess: '' },
     ]),
   )
-  const { focusedIndex } = state
   expect(focusedIndex).toBe(1)
 })
 

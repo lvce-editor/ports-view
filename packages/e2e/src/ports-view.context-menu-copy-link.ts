@@ -10,7 +10,7 @@ export const test: Test = async ({ ClipBoard, ContextMenu, expect, Locator, Port
   ])
 
   await Ports.focusNext()
-  const focusedPort = Locator('.PortsTableRow.Focused .PortsColumn:nth-child(2)')
+  const focusedPort = Locator('.PortsTableRow.Focused > .PortsColumn').nth(1)
   await expect(focusedPort).toHaveText('3000')
 
   // Dispatch contextmenu directly: the legacy click helper also synthesizes a left-click event for button 2.

@@ -3,9 +3,12 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 export const test: Test = async ({ expect, Locator, Ports, Workspace }) => {
   await Workspace.setUri('remote-ssh://ports-test/workspace')
   await Ports.open()
-  const portCell0 = Locator('.PortsTableBody > .PortsTableRow:nth-child(1) > .PortsColumn:nth-child(2)')
-  const portCell1 = Locator('.PortsTableBody > .PortsTableRow:nth-child(2) > .PortsColumn:nth-child(2)')
-  const portCell2 = Locator('.PortsTableBody > .PortsTableRow:nth-child(3) > .PortsColumn:nth-child(2)')
+  const firstPortRow = Locator('.PortsTableBody > .PortsTableRow').nth(0)
+  const portCell0 = firstPortRow.locator('.PortsColumn').nth(1)
+  const secondPortRow = Locator('.PortsTableBody > .PortsTableRow').nth(1)
+  const portCell1 = secondPortRow.locator('.PortsColumn').nth(1)
+  const thirdPortRow = Locator('.PortsTableBody > .PortsTableRow').nth(2)
+  const portCell2 = thirdPortRow.locator('.PortsColumn').nth(1)
   await Ports.setPorts([
     { active: true, forwardedAddress: 'localhost:9000', origin: 'User Forwarded', port: 9000, runningProcess: '' },
     { active: true, forwardedAddress: 'localhost:3000', origin: 'User Forwarded', port: 3000, runningProcess: '' },

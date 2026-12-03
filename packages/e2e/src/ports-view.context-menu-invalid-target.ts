@@ -32,8 +32,9 @@ export const test: Test = async ({ ClipBoard, ContextMenu, expect, Locator, Port
     clientY: 100,
   } as unknown as string)
   await expect(menu).toBeHidden()
+  const statusHeader = Locator('.PortsTableHeader .PortsColumn').nth(0)
   // eslint-disable-next-line e2e/no-direct-click -- Headers must not open a port context menu.
-  await Locator('.PortsTableHeader .PortsColumn').first().click({ button: 'right' })
+  await statusHeader.click({ button: 'right' })
   await expect(menu).toBeHidden()
   await Ports.setPorts([])
   await expect(Ports.emptyMessage()).toBeVisible()

@@ -76,8 +76,7 @@ test('add port editor: opens, updates, submits, and closes', async () => {
 })
 
 test.each(['', 'abc', '0', '65536'])('add port editor: shows validation for %p', async (value) => {
-  const state = await submitAddPort(createTestState({ addPortValue: value, editing: true }))
-  const { addPortError, editing } = state
+  const { addPortError, editing } = await submitAddPort(createTestState({ addPortValue: value, editing: true }))
   expect(addPortError).toBe('Enter a port number between 1 and 65535')
   expect(editing).toBe(true)
 })
