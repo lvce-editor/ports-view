@@ -1,6 +1,6 @@
 import type { Rpc } from '@lvce-editor/rpc'
 import { beforeEach, expect, jest, test } from '@jest/globals'
-import { RendererWorker } from '@lvce-editor/rpc-registry'
+import { RendererProcess, RendererWorker } from '@lvce-editor/rpc-registry'
 
 const directState: { commands: Readonly<Record<string, (...args: readonly unknown[]) => Promise<void>>> } = { commands: {} }
 const processInvoke = jest.fn<(...args: readonly unknown[]) => Promise<unknown>>()
@@ -16,7 +16,6 @@ const PortsStates = await import('../src/parts/PortsStates/PortsStates.ts')
 const { createTestState } = await import('../src/parts/TestState/TestState.ts')
 const { render2 } = await import('../src/parts/Render2/Render2.ts')
 const { diff2 } = await import('../src/parts/Diff2/Diff2.ts')
-const RendererProcess = await import('../src/parts/RendererProcess/RendererProcess.ts')
 const { ViewletCommand } = await import('@lvce-editor/constants')
 const workerInvoke = jest.fn<(...args: readonly unknown[]) => Promise<unknown>>()
 
