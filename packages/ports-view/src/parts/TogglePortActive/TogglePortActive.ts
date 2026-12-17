@@ -52,12 +52,14 @@ const toggleRemoteSshPort = async (state: PortsState, portNumber: number): Promi
     }
   } catch (error) {
     return {
+      // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- togglePortActive runs through wrapSerialCommand, so no other command updates this view's state while the RPC call is pending
       ...state,
       addPortError: error instanceof Error ? error.message : String(error),
       editing: true,
     }
   }
   const updated = {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- togglePortActive runs through wrapSerialCommand, so no other command updates this view's state while the RPC call is pending
     ...state,
     ports: ports.map((item) => (item.port === portNumber ? { ...item, active: !item.active, forwardedAddress } : item)),
   }

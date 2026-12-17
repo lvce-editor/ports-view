@@ -6,6 +6,7 @@ import * as MenuEntryId from '../MenuEntryId/MenuEntryId.ts'
 import * as PortsStrings from '../PortsStrings/PortsStrings.ts'
 
 export const getMenuEntries2 = (_state: PortsState, props: ContextMenuProps): readonly MenuEntry[] => {
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- props come back from the renderer worker over RPC, so menuId is not guaranteed at runtime
   if (props.menuId !== MenuEntryId.PortsTable || !props.href) {
     return []
   }

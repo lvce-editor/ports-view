@@ -8,7 +8,7 @@ const assertString: (value: unknown, name: string) => asserts value is string = 
   }
 }
 
-export const normalizePort = (input: PortInput): Port => {
+export const normalizePort = (input: PortInput | null | undefined): Port => {
   if (!input || typeof input !== 'object') {
     throw new TypeError('port must be an object')
   }

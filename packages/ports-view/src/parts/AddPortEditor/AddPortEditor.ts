@@ -81,6 +81,7 @@ const forwardRemotePort = async (state: PortsState, port: number): Promise<Ports
     return addPortToState(state, port, Number(localPort), 'Remote SSH')
   } catch (error) {
     return {
+      // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- submitAddPort runs through wrapSerialCommand, so no other command updates this view's state while the RPC call is pending
       ...state,
       addPortError: error instanceof Error ? error.message : String(error),
       editing: true,

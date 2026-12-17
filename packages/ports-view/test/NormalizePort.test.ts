@@ -34,7 +34,7 @@ test.each([0, 65_536, 1.5, NaN])('normalizePort: rejects invalid port %p', (port
 })
 
 test('normalizePort: rejects invalid input', () => {
-  expect(() => normalizePort(null as never)).toThrow('port must be an object')
+  expect(() => normalizePort(null)).toThrow('port must be an object')
 })
 
 test('normalizePort: rejects non-string fields', () => {
