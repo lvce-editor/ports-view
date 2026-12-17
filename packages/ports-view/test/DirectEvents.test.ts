@@ -42,6 +42,7 @@ test('serializes asynchronous work with following input and ignores disposed in-
   PortsStates.registerCommands({
     'Ports.wait': PortsStates.wrapSerialCommand(async (state) => {
       await pending
+      // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- the test deliberately returns the captured state after awaiting to check that serial commands do not interleave
       return { ...state, addPortValue: 'old' }
     }),
   })

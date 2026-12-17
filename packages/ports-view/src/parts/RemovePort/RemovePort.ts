@@ -16,6 +16,7 @@ const stopRemotePort = async (state: PortsState, portNumber: number): Promise<Po
     await RendererWorker.invoke('Application.executeForView', uid, 'PortProvider.stopForwardPort', portNumber)
   } catch (error) {
     return {
+      // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- removePort runs through wrapSerialCommand, so no other command updates this view's state while the RPC call is pending
       ...state,
       addPortError: error instanceof Error ? error.message : String(error),
       editing: true,
