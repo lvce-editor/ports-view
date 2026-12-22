@@ -12,5 +12,5 @@ test('copyLink writes the navigable address to the clipboard', async () => {
   const result = await copyLink(state, 'http://localhost:3000')
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'http://localhost:3000']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'http://localhost:3000']])
 })

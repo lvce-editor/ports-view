@@ -6,7 +6,7 @@ import * as WhenExpression from '../src/parts/WhenExpression/WhenExpression.ts'
 
 test('registers standard keybindings for all ports shortcuts', () => {
   const bindings = getKeyBindings()
-  expect(bindings).toEqual([
+  expect(bindings).toStrictEqual([
     { command: 'Ports.focusNext', key: KeyCode.DownArrow, when: WhenExpression.FocusPorts },
     { command: 'Ports.focusPrevious', key: KeyCode.UpArrow, when: WhenExpression.FocusPorts },
     { command: 'Ports.focusFirst', key: KeyCode.Home, when: WhenExpression.FocusPorts },

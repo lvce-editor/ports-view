@@ -40,10 +40,10 @@ test('port mutations: loads, adds, replaces, removes, and toggles ports', async 
   const removed = await removePort(toggled, 9000)
   expect(loaded.loaded).toBe(true)
   expect(added.ports).toHaveLength(1)
-  expect(replaced.ports).toEqual([expect.objectContaining({ active: false, port: 9000 })])
-  expect(toggled.ports).toEqual([expect.objectContaining({ active: true, port: 9000 })])
-  expect(toggled.visiblePorts).toEqual([expect.objectContaining({ active: true, index: 0, port: 9000, selected: false })])
-  expect(removed.ports).toEqual([])
+  expect(replaced.ports).toStrictEqual([expect.objectContaining({ active: false, port: 9000 })])
+  expect(toggled.ports).toStrictEqual([expect.objectContaining({ active: true, port: 9000 })])
+  expect(toggled.visiblePorts).toStrictEqual([expect.objectContaining({ active: true, index: 0, port: 9000, selected: false })])
+  expect(removed.ports).toStrictEqual([])
 })
 
 test('port mutations: ignores unknown toggle and remove targets', async () => {
@@ -53,8 +53,8 @@ test('port mutations: ignores unknown toggle and remove targets', async () => {
   const { ports } = state
   const toggled = await togglePortActive(state, 9000)
   const removed = await removePort(state, 9000)
-  expect(toggled.ports).toEqual(ports)
-  expect(removed.ports).toEqual(ports)
+  expect(toggled.ports).toStrictEqual(ports)
+  expect(removed.ports).toStrictEqual(ports)
 })
 
 test('add port editor: opens, updates, submits, and closes', async () => {
@@ -64,7 +64,7 @@ test('add port editor: opens, updates, submits, and closes', async () => {
   expect(opened.editing).toBe(true)
   expect(updated.addPortValue).toBe(' 5173 ')
   expect(submitted).toMatchObject({ addPortError: '', addPortValue: '', editing: false })
-  expect(submitted.ports).toEqual([
+  expect(submitted.ports).toStrictEqual([
     {
       active: true,
       forwardedAddress: 'localhost:5173',
@@ -124,7 +124,7 @@ test('interaction: opens the address from the clicked row', async () => {
   ])
   const result = await handleClick(state, 28 + 24 + 1, 'port-address-3000')
   expect(result.focusedIndex).toBe(1)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Layout.showPreview', 'simple-browser://'],
     ['SimpleBrowser.openOrRevealTab', 'http://localhost:5173'],
   ])
@@ -162,7 +162,7 @@ test('interaction: opens forwarded addresses', async () => {
   ])
   await openAddress(state, 3000)
   await handleClick(state, 28 + 1, 'port-address-3000')
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Layout.showPreview', 'simple-browser://'],
     ['SimpleBrowser.openOrRevealTab', 'http://127.0.0.1:3000'],
     ['Layout.showPreview', 'simple-browser://'],
@@ -181,7 +181,7 @@ test('interaction: does not open unknown or empty addresses', async () => {
     setPorts(createTestState(), [{ active: true, forwardedAddress: '', origin: 'User Forwarded', port: 3000, runningProcess: '' }]),
     3000,
   )
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('interaction: navigation, activation, deletion, and add commands', async () => {
@@ -194,7 +194,7 @@ test('interaction: navigation, activation, deletion, and add commands', async ()
   const removed = await removeFocusedPort(toggled)
   expect(down.focusedIndex).toBe(0)
   expect(toggled.ports[0].active).toBe(false)
-  expect(removed.ports.map((item) => item.port)).toEqual([5173])
+  expect(removed.ports.map((item) => item.port)).toStrictEqual([5173])
   const end = focusLast(state)
   const home = focusFirst(state)
   const added = startAddPort(state)
@@ -215,7 +215,7 @@ test('interaction: enter opens the selected address', async () => {
     { active: true, forwardedAddress: 'localhost:3000', origin: 'User Forwarded', port: 3000, runningProcess: '' },
   ])
   await openFocusedAddress(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Layout.showPreview', 'simple-browser://'],
     ['SimpleBrowser.openOrRevealTab', 'http://localhost:3000'],
   ])

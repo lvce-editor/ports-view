@@ -16,28 +16,28 @@ test('enables ports shortcuts when the table receives focus', () => {
   const oldState = { ...PortsStates.get(88).newState, loaded: true }
   const newState = handleFocus(oldState)
   PortsStates.set(88, oldState, newState)
-  expect(diff2(88)).toEqual([DiffType.RenderFocusContext])
-  expect(render2(88, diff2(88))).toEqual([[ViewletCommand.SetFocusContext, 88, WhenExpression.FocusPorts]])
+  expect(diff2(88)).toStrictEqual([DiffType.RenderFocusContext])
+  expect(render2(88, diff2(88))).toStrictEqual([[ViewletCommand.SetFocusContext, 88, WhenExpression.FocusPorts]])
 })
 
 test('disables table shortcuts while adding a port', () => {
   const state = createTestState({ focused: true })
-  expect(renderFocusContext(state, { ...state, editing: true })).toEqual([ViewletCommand.SetFocusContext, 1, WhenExpression.FocusPortsAddPort])
-  expect(renderFocusContext({ ...state, editing: true }, state)).toEqual([ViewletCommand.SetFocusContext, 1, WhenExpression.FocusPorts])
+  expect(renderFocusContext(state, { ...state, editing: true })).toStrictEqual([ViewletCommand.SetFocusContext, 1, WhenExpression.FocusPortsAddPort])
+  expect(renderFocusContext({ ...state, editing: true }, state)).toStrictEqual([ViewletCommand.SetFocusContext, 1, WhenExpression.FocusPorts])
 })
 
 test('moves focus to the editor and back to the ports table', () => {
   const state = createTestState()
-  expect(renderFocus(state, { ...state, editing: true })).toEqual([ViewletCommand.FocusSelector, 1, '.AddPortInput'])
-  expect(renderFocus({ ...state, editing: true }, state)).toEqual([ViewletCommand.FocusSelector, 1, '.Ports'])
+  expect(renderFocus(state, { ...state, editing: true })).toStrictEqual([ViewletCommand.FocusSelector, 1, '.AddPortInput'])
+  expect(renderFocus({ ...state, editing: true }, state)).toStrictEqual([ViewletCommand.FocusSelector, 1, '.Ports'])
 })
 
 test('removes only the ports context when the table loses focus', () => {
   const state = createTestState()
-  expect(renderFocusContext(state, state)).toEqual(['Viewlet.unsetAdditionalFocus', 1, WhenExpression.FocusPorts])
+  expect(renderFocusContext(state, state)).toStrictEqual(['Viewlet.unsetAdditionalFocus', 1, WhenExpression.FocusPorts])
 })
 
 test('clears the editing context when the editor loses focus', () => {
   const state = createTestState({ editing: true })
-  expect(renderFocusContext(state, { ...state, focused: false })).toEqual(['Viewlet.unsetAdditionalFocus', 1, WhenExpression.FocusPortsAddPort])
+  expect(renderFocusContext(state, { ...state, focused: false })).toStrictEqual(['Viewlet.unsetAdditionalFocus', 1, WhenExpression.FocusPortsAddPort])
 })

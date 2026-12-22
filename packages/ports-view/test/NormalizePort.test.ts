@@ -2,7 +2,7 @@ import { expect, test } from '@jest/globals'
 import { normalizePort, normalizePorts } from '../src/parts/NormalizePort/NormalizePort.ts'
 
 test('normalizePort: fills defaults', () => {
-  expect(normalizePort({ port: 3000 } as never)).toEqual({
+  expect(normalizePort({ port: 3000 } as never)).toStrictEqual({
     active: true,
     forwardedAddress: 'localhost:3000',
     origin: 'User Forwarded',
@@ -20,7 +20,7 @@ test('normalizePort: preserves supplied values', () => {
       port: 9000,
       runningProcess: 'node server.js',
     }),
-  ).toEqual({
+  ).toStrictEqual({
     active: false,
     forwardedAddress: '127.0.0.1:9000',
     origin: 'Auto Forwarded',
@@ -54,7 +54,7 @@ test('normalizePorts: sorts by port number and keeps the last duplicate', () => 
       { active: true, forwardedAddress: 'localhost:3000', origin: 'User Forwarded', port: 3000, runningProcess: '' },
       { active: false, forwardedAddress: 'localhost:9000', origin: 'User Forwarded', port: 9000, runningProcess: '' },
     ]),
-  ).toEqual([expect.objectContaining({ port: 3000 }), expect.objectContaining({ active: false, port: 9000 })])
+  ).toStrictEqual([expect.objectContaining({ port: 3000 }), expect.objectContaining({ active: false, port: 9000 })])
 })
 
 test('normalizePorts: rejects non-array input', () => {
