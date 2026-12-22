@@ -23,7 +23,7 @@ test('virtual list: only exposes enough rows for the viewport', () => {
   expect(finalDeltaY).toBe(23_904)
   expect(scrollBarHeight).toBe(20)
   const { visiblePorts } = state
-  expect(visiblePorts.map(({ index }) => index)).toEqual([0, 1, 2, 3, 4])
+  expect(visiblePorts.map(({ index }) => index)).toStrictEqual([0, 1, 2, 3, 4])
 })
 
 test('virtual list: calculates a middle range', () => {
@@ -33,7 +33,7 @@ test('virtual list: calculates a middle range', () => {
   expect(maxLineY).toBe(505)
   expect(scrollBarY).toBeGreaterThan(0)
   const { visiblePorts } = state
-  expect(visiblePorts.map(({ index, port }) => [port, index])).toEqual([
+  expect(visiblePorts.map(({ index, port }) => [port, index])).toStrictEqual([
     [501, 500],
     [502, 501],
     [503, 502],
@@ -52,7 +52,7 @@ test('virtual list: handles empty and zero-height lists', () => {
   const state = recalculateVirtualList(createTestState({ height: 64, itemHeight: 0 }))
   expect(state).toMatchObject({ deltaY: 0, listHeight: 0, maxLineY: 0, minLineY: 0, scrollBarHeight: 0 })
   const { visiblePorts } = state
-  expect(visiblePorts).toEqual([])
+  expect(visiblePorts).toStrictEqual([])
 })
 
 test('virtual list: refreshes visible row data and selection after port and focus changes', () => {
@@ -60,7 +60,7 @@ test('virtual list: refreshes visible row data and selection after port and focu
   const focused = focusIndex(loaded, 2)
   expect(focused.visiblePorts[2]).toMatchObject({ index: 2, port: 3, selected: true })
   const replaced = setPorts(focused, [{ ...manyPorts[2], active: false }])
-  expect(replaced.visiblePorts).toEqual([{ ...manyPorts[2], active: false, index: 0, selected: true }])
+  expect(replaced.visiblePorts).toStrictEqual([{ ...manyPorts[2], active: false, index: 0, selected: true }])
 })
 
 test('virtual list: wheel supports pixel and line modes', () => {

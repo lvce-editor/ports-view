@@ -11,5 +11,5 @@ test('show2 forwards the context menu request', async () => {
 
   await show2(42, MenuEntryId.PortsTable, 100, 200, args)
 
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', 42, MenuEntryId.PortsTable, 100, 200, args]])
+  expect(mockRpc.invocations).toStrictEqual([['ContextMenu.show2', 42, MenuEntryId.PortsTable, 100, 200, args]])
 })

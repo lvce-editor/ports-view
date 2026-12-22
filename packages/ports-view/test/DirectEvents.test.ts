@@ -33,7 +33,7 @@ beforeEach(async () => {
 test('dispatches input on the direct port and requests a frame without forwarding the command', async () => {
   await directState.commands['Viewlet.executeViewletCommand'](1, 'handleAddPortInput', '3000')
   expect(PortsStates.get(1).newState.addPortValue).toBe('3000')
-  expect(workerInvoke.mock.calls).toEqual([['Viewlet.requestRender', 1]])
+  expect(workerInvoke.mock.calls).toStrictEqual([['Viewlet.requestRender', 1]])
   expect(createRpc).toHaveBeenCalledWith(expect.objectContaining({ messagePort: {} }))
 })
 
@@ -88,7 +88,7 @@ test('includes events after diff and leaves events during queueing for the next 
   expect(PortsStates.get(1).newState.addPortValue).toBe('4000')
   expect(diff2(1).length).toBeGreaterThan(0)
   await render2(1, diff2(1))
-  expect(await render2(1, [])).toEqual([])
+  expect(await render2(1, [])).toStrictEqual([])
 })
 
 test('restores the render baseline after queue failure without dropping newer input', async () => {

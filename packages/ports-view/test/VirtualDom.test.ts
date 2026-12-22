@@ -35,8 +35,10 @@ test('virtual dom: renders the five-column table and all requested fields', () =
   const dom = getPortsVirtualDom(state)
   expect(dom[0]).toMatchObject({ ariaLabel: 'Ports', childCount: 2, className: 'Viewlet Ports', role: 'table', tabIndex: 0 })
   expect(dom[0]).toHaveProperty('onContextMenu', DomEventListenerFunctions.HandleContextMenu)
-  expect(dom).toEqual(expect.arrayContaining([expect.objectContaining({ text: 'Forwarded Address' }), expect.objectContaining({ text: 'vite' })]))
-  expect(dom).toEqual(
+  expect(dom).toStrictEqual(
+    expect.arrayContaining([expect.objectContaining({ text: 'Forwarded Address' }), expect.objectContaining({ text: 'vite' })]),
+  )
+  expect(dom).toStrictEqual(
     expect.arrayContaining([expect.objectContaining({ text: 'Auto Forwarded' }), expect.objectContaining({ text: 'localhost:5173' })]),
   )
 })
@@ -70,14 +72,14 @@ test('virtual dom: uses the shared class for every table column', () => {
     runningProcess: 'node',
     selected: false,
   })
-  expect(header.filter((node) => node.role === 'columnheader').map((node) => node.className)).toEqual([
+  expect(header.filter((node) => node.role === 'columnheader').map((node) => node.className)).toStrictEqual([
     'PortsColumn',
     'PortsColumn',
     'PortsColumn',
     'PortsColumn',
     'PortsColumn',
   ])
-  expect(row.filter((node) => node.role === 'cell').map((node) => node.className)).toEqual([
+  expect(row.filter((node) => node.role === 'cell').map((node) => node.className)).toStrictEqual([
     'PortsColumn',
     'PortsColumn',
     'PortsColumn',
@@ -91,24 +93,24 @@ test('virtual dom: renders empty and populated bodies', () => {
   const populated = getPortsTableBodyVirtualDom(
     setPorts(createTestState(), [{ active: true, forwardedAddress: 'localhost:3000', origin: 'User Forwarded', port: 3000, runningProcess: '' }]),
   )
-  expect(empty).toEqual(expect.arrayContaining([expect.objectContaining({ text: 'No forwarded ports' })]))
+  expect(empty).toStrictEqual(expect.arrayContaining([expect.objectContaining({ text: 'No forwarded ports' })]))
   expect(populated[0]).toMatchObject({ ariaRowCount: 2, childCount: 1, role: 'rowgroup' })
 })
 
 test('virtual dom: renders add button, editor, and validation', () => {
-  expect(getPortsFooterVirtualDom(createTestState())).toEqual(expect.arrayContaining([expect.objectContaining({ text: 'Add Port' })]))
+  expect(getPortsFooterVirtualDom(createTestState())).toStrictEqual(expect.arrayContaining([expect.objectContaining({ text: 'Add Port' })]))
   const emptyEditor = getPortsFooterVirtualDom(createTestState({ editing: true }))
-  expect(emptyEditor).toEqual(expect.arrayContaining([expect.objectContaining({ ariaLabel: 'Port number', value: '' })]))
-  expect(emptyEditor).not.toEqual(expect.arrayContaining([expect.objectContaining({ role: 'alert' })]))
+  expect(emptyEditor).toStrictEqual(expect.arrayContaining([expect.objectContaining({ ariaLabel: 'Port number', value: '' })]))
+  expect(emptyEditor).not.toStrictEqual(expect.arrayContaining([expect.objectContaining({ role: 'alert' })]))
   const editor = getPortsFooterVirtualDom(createTestState({ addPortError: 'Invalid', addPortValue: '0', editing: true }))
-  expect(editor).toEqual(expect.arrayContaining([expect.objectContaining({ ariaLabel: 'Port number', value: '0' })]))
-  expect(editor).toEqual(expect.arrayContaining([expect.objectContaining({ role: 'alert' }), expect.objectContaining({ text: 'Invalid' })]))
+  expect(editor).toStrictEqual(expect.arrayContaining([expect.objectContaining({ ariaLabel: 'Port number', value: '0' })]))
+  expect(editor).toStrictEqual(expect.arrayContaining([expect.objectContaining({ role: 'alert' }), expect.objectContaining({ text: 'Invalid' })]))
 })
 
 test('virtual dom: header contains all labels', () => {
   const header = getPortsTableHeaderVirtualDom()
   expect(header.filter((node) => node.role === 'columnheader')).toHaveLength(5)
-  expect(header).toEqual(
+  expect(header).toStrictEqual(
     expect.arrayContaining([
       expect.objectContaining({ text: 'Port' }),
       expect.objectContaining({ text: 'Forwarded Address' }),
@@ -141,8 +143,8 @@ test('virtualization rendering: renders the stored visible rows', () => {
   const { visiblePorts: stateVisiblePorts } = state
   const visiblePorts = [{ ...stateVisiblePorts[0], forwardedAddress: 'localhost:9000', port: 9000 }]
   const body = getPortsTableBodyVirtualDom({ ...state, visiblePorts })
-  expect(body).toEqual(expect.arrayContaining([expect.objectContaining({ text: 'localhost:9000' })]))
-  expect(body).not.toEqual(expect.arrayContaining([expect.objectContaining({ text: 'localhost:3000' })]))
+  expect(body).toStrictEqual(expect.arrayContaining([expect.objectContaining({ text: 'localhost:9000' })]))
+  expect(body).not.toStrictEqual(expect.arrayContaining([expect.objectContaining({ text: 'localhost:3000' })]))
 })
 
 test('virtualization rendering: css positions partial rows and sizes the table', () => {
@@ -160,7 +162,7 @@ test('render protocol: emits dom, css, and patches commands', () => {
     { active: true, forwardedAddress: 'localhost:3000', origin: 'User Forwarded', port: 3000, runningProcess: '' },
   ])
   expect(renderDom(oldState, newState)[0]).toBe(ViewletCommand.SetDom2)
-  expect(renderCss(oldState, newState)).toEqual([ViewletCommand.SetCss, 1, getCss(newState)])
+  expect(renderCss(oldState, newState)).toStrictEqual([ViewletCommand.SetCss, 1, getCss(newState)])
   expect(renderIncremental(oldState, newState)[0]).toBe(ViewletCommand.SetPatches)
 })
 
@@ -175,8 +177,8 @@ test('render protocol: diff helpers cover dom and css state', () => {
 test('render protocol: registers interaction event listeners and commands', () => {
   const listeners = renderEventListeners()
   expect(listeners).toHaveLength(9)
-  expect(listeners).toEqual(expect.arrayContaining([expect.objectContaining({ params: ['handleFocus'] })]))
-  expect(listeners).toEqual(
+  expect(listeners).toStrictEqual(expect.arrayContaining([expect.objectContaining({ params: ['handleFocus'] })]))
+  expect(listeners).toStrictEqual(
     expect.arrayContaining([
       expect.objectContaining({
         name: DomEventListenerFunctions.HandleContextMenu,
@@ -185,7 +187,7 @@ test('render protocol: registers interaction event listeners and commands', () =
       }),
     ]),
   )
-  expect(Object.keys(commandMap)).toEqual(
+  expect(Object.keys(commandMap)).toStrictEqual(
     expect.arrayContaining([
       'Ports.create',
       'Ports.setPorts',
@@ -209,8 +211,8 @@ test('render protocol: creates, diffs, and renders registered view state', async
   const initial = PortsStates.get(77).newState
   expect(initial).toMatchObject({ parentUid: 9, uid: 77, x: 1, y: 2 })
   PortsStates.set(77, initial, { ...initial, loaded: true })
-  expect(diff2(77)).toEqual([2, 1])
+  expect(diff2(77)).toStrictEqual([2, 1])
   const commands = await render2(77, [1, 2, 3])
-  expect(commands.map((command) => command[0])).toEqual([ViewletCommand.SetCss, ViewletCommand.SetDom2, ViewletCommand.SetPatches])
+  expect(commands.map((command) => command[0])).toStrictEqual([ViewletCommand.SetCss, ViewletCommand.SetDom2, ViewletCommand.SetPatches])
   expect(() => render2(77, [999])).toThrow('Unknown diff type 999')
 })

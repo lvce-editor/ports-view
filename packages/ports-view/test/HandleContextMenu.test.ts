@@ -17,7 +17,7 @@ test('handleContextMenu resolves a row from virtualization coordinates', async (
 
   await handleContextMenu(stateWithPorts, 100, 28 + 24 + 12, '')
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ContextMenu.show2',
       stateWithPorts.uid,
@@ -36,7 +36,7 @@ test('handleContextMenu resolves an address target independently of focus', asyn
 
   await handleContextMenu(stateWithPorts, 100, 0, 'port-address-3000')
 
-  expect(mockRpc.invocations[0][5]).toEqual({ href: 'http://localhost:3000', menuId: MenuEntryId.PortsTable })
+  expect(mockRpc.invocations[0][5]).toStrictEqual({ href: 'http://localhost:3000', menuId: MenuEntryId.PortsTable })
 })
 
 test.each([
@@ -51,7 +51,7 @@ test.each([
   const result = await handleContextMenu(stateWithPorts, 100, clientY, targetName)
 
   expect(result).toBe(stateWithPorts)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('handleContextMenu ignores ports without forwarded addresses', async () => {
@@ -62,5 +62,5 @@ test('handleContextMenu ignores ports without forwarded addresses', async () => 
 
   await handleContextMenu(state, 100, 40, '')
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })

@@ -10,7 +10,7 @@ test('getMenuEntries2 exposes Copy Link for a forwarded address', () => {
     menuId: MenuEntryId.PortsTable,
   })
 
-  expect(entries).toEqual([
+  expect(entries).toStrictEqual([
     {
       args: ['http://localhost:3000'],
       command: 'Ports.copyLink',
@@ -22,9 +22,9 @@ test('getMenuEntries2 exposes Copy Link for a forwarded address', () => {
 })
 
 test('getMenuEntries2 returns no actions without a link', () => {
-  expect(getMenuEntries2(createTestState(), { href: '', menuId: MenuEntryId.PortsTable })).toEqual([])
+  expect(getMenuEntries2(createTestState(), { href: '', menuId: MenuEntryId.PortsTable })).toStrictEqual([])
 })
 
 test('getMenuEntries2 ignores an unknown menu', () => {
-  expect(getMenuEntries2(createTestState(), { href: 'http://localhost:3000', menuId: 999 } as never)).toEqual([])
+  expect(getMenuEntries2(createTestState(), { href: 'http://localhost:3000', menuId: 999 } as never)).toStrictEqual([])
 })
