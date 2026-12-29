@@ -19,6 +19,10 @@ const getPortInputDom = (addPortValue: string): readonly VirtualDomNode[] => {
       childCount: 0,
       className: ClassNames.AddPortInput,
       inputMode: 'numeric',
+      // Focus moving from the table into this input blurs the table, which clears the table's focus context.
+      // Reporting the input's own focus restores the add-port context so Enter reaches submitAddPort.
+      onBlur: DomEventListenerFunctions.HandleBlur,
+      onFocus: DomEventListenerFunctions.HandleFocus,
       onInput: DomEventListenerFunctions.HandleAddPortInput,
       placeholder: PortsStrings.portNumber(),
       type: VirtualDomElements.Input,
